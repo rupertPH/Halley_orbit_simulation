@@ -1,0 +1,144 @@
+# Numerical Solver (C + Python) PL
+
+Projekt zawiera implementacje metod numerycznych do symulacji ruchu w polu grawitacyjnym:
+- Euler (stały i zmienny krok)
+- RK4 (stały i zmienny krok)
+
+Biblioteki w C są używane w Pythonie przez ctypes.
+
+---
+
+## Kompilacja
+
+Zbudowanie wszystkich bibliotek:
+
+make
+
+Powstają:
+- solver/solver_lib.so — wersja ze stałym krokiem
+- solver/solver_adaptive_step_lib.so — wersja ze zmiennym krokiem
+
+---
+
+## Uruchamianie
+
+Stały krok:
+make simulate
+
+Zmienny krok:
+make simulate_adaptive
+
+---
+
+## Struktura
+
+solver/
+  solver.c
+  solver_adaptive_step.c
+
+run/
+  simulate.py
+  simulate_adaptive_step.py
+
+---
+
+## Wymagania
+
+- gcc (C23)
+- Python 3
+- numpy
+- matplotlib
+
+---
+
+## Czyszczenie
+
+make clean
+
+---
+
+## Uwagi
+
+- Kompilacja używa flagi -O2 (optymalizacja)
+- Biblioteki są budowane jako .so (Linux/macOS przez ctypes)
+- Zmienny krok czasowy kontrolowany jest przez tolerancję błędu (tol)
+
+
+## Ręczna kompilacja (Linux)
+
+gcc -shared -fPIC -O2 solver/solver.c -o solver/solver_lib.so
+gcc -shared -fPIC -O2 solver/solver_adaptive_step.c -o solver/solver_adaptive_step_lib.so
+
+----------
+
+# Numerical Solver (C + Python) ENG
+
+The project contains implementations of numerical methods for simulating motion in a gravitational field:
+- Euler (fixed and variable step)
+- RK4 (fixed and variable step)
+
+C libraries are used in Python via ctypes.
+
+---
+
+## Compilation
+
+Build all libraries:
+
+make
+
+This generates:
+- solver/solver_lib.so — fixed-step version  
+- solver/solver_adaptive_step_lib.so — variable-step version  
+
+---
+
+## Running
+
+Fixed step:
+make simulate
+
+Variable step:
+make simulate_adaptive
+
+---
+
+## Structure
+
+solver/
+  solver.c
+  solver_adaptive_step.c
+
+run/
+  simulate.py
+  simulate_adaptive_step.py
+
+---
+
+## Requirements
+
+- gcc (C23)
+- Python 3
+- numpy
+- matplotlib
+
+---
+
+## Cleaning
+
+make clean
+
+---
+
+## Notes
+
+- Compilation uses the -O2 optimization flag  
+- Libraries are built as .so (Linux/macOS via ctypes)  
+- The variable time step is controlled by an error tolerance (tol)  
+
+---
+
+## Manual Compilation (Linux)
+
+gcc -shared -fPIC -O2 solver/solver.c -o solver/solver_lib.so
+gcc -shared -fPIC -O2 solver/solver_adaptive_step.c -o solver/solver_adaptive_step_lib.so
